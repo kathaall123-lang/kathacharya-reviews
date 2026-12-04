@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Review · Kathacharya</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23ffcc00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="wordmark"><b>Kathacharya</b><span class="sep" aria-hidden="true"></span><span>Review</span></span>
+    <span class="bar-status" id="barStatus"></span>
+  </header>
+
+  <main class="page" id="page" hidden>
+    <div class="head">
+      <div class="min0">
+        <span class="label" id="project"></span>
+        <h1 class="title" id="title"></h1>
+      </div>
+      <div class="head-tools">
+        <label class="version"><span class="label">Version</span>
+          <select id="versionSelect" aria-label="Version"></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="stage" aria-label="Video">
+        <div class="player" id="player">
+          <video id="video" playsinline preload="metadata"></video>
+          <div class="tc-overlay" id="tcOverlay" aria-hidden="true">00:00:00:00</div>
+          <button class="big-play" id="bigPlay" type="button" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <div class="scrub" id="scrub">
+          <div class="scrub-track"><div class="scrub-fill" id="scrubFill"></div></div>
+          <div class="scrub-marks" id="scrubMarks"></div>
+          <input type="range" id="scrubInput" min="0" max="1000" step="1" value="0" aria-label="Position">
+        </div>
+
+        <div class="controls">
+          <button class="ctl" id="playBtn" type="button" aria-label="Play (space)">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="ctl" id="prevFrame" type="button" aria-label="Back one frame (left arrow)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button class="ctl" id="nextFrame" type="button" aria-label="Forward one frame (right arrow)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <span class="tc" id="tc">00:00:00:00</span>
+          <span class="tc-dur" id="tcDur"></span>
+          <span class="grow"></span>
+          <button class="ctl" id="muteBtn" type="button" aria-label="Mute">
+            <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button class="ctl" id="fullBtn" type="button" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="composer-head">
+            <span class="label">Comment at <b class="at" id="composerAt">00:00:00:00</b></span>
+            <label class="who"><span class="label">Your name</span><input type="text" id="authorName" maxlength="80" placeholder="Name" required></label>
+          </div>
+          <textarea id="commentBody" rows="2" maxlength="4000" placeholder="What should change at this moment? (Enter to post, Shift+Enter for a new line)" required></textarea>
+          <div class="composer-foot">
+            <span class="hint">The video pauses while you type, so the comment lands on this exact frame.</span>
+            <button class="btn solid" type="submit" id="postBtn">Post comment</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="side" aria-label="Comments">
+        <div class="decision" id="decision">
+          <div class="decision-state" id="decisionState"></div>
+          <div class="decision-actions">
+            <button class="btn solid" type="button" id="approveBtn">Approve</button>
+            <button class="btn outline" type="button" id="changesBtn">Request changes</button>
+          </div>
+        </div>
+
+        <div class="side-head">
+          <h2 class="label" id="commentCount">Comments</h2>
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" class="seg-btn" data-show="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-show="open" aria-pressed="false">To do</button>
+            <button type="button" class="seg-btn" data-show="done" aria-pressed="false">Done</button>
+          </div>
+        </div>
+        <ol class="comments" id="comments"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <div class="message" id="message" hidden>
+    <h1 class="title" id="messageTitle"></h1>
+    <p id="messageText"></p>
+  </div>
+
+  <dialog class="dialog" id="decideDialog" aria-labelledby="decideTitle">
+    <form method="dialog" id="decideForm">
+      <h2 class="dialog-title" id="decideTitle"></h2>
+      <label class="field"><span class="label">Your name</span><input type="text" id="decideName" maxlength="80" required></label>
+      <label class="field"><span class="label">Note <span class="faint">optional</span></span><textarea id="decideNote" rows="3" maxlength="2000"></textarea></label>
+      <div class="dialog-foot">
+        <button class="btn outline" value="cancel" type="submit" formnovalidate>Cancel</button>
+        <button class="btn solid" value="ok" type="submit" id="decideOk"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>
