@@ -64,7 +64,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-bottom-color: 
 /* Layout: video left, comments right */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
 
-.player { position: relative; background: #000; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; }
+/* The player takes the video's own shape (16:9, 9:16, 1:1, 4:5…), never taller than ~78% of the screen. */
+.player { --ar: 1.7778; position: relative; background: #000; aspect-ratio: var(--ar); width: min(100%, calc(78vh * var(--ar))); margin: 0 auto; display: grid; place-items: center; overflow: hidden; }
 .player video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; cursor: pointer; }
 .player:fullscreen { aspect-ratio: auto; }
 .tc-overlay { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 13px; padding: 3px 8px; background: rgba(0, 0, 0, .65); color: #fff; pointer-events: none; }

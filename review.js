@@ -285,11 +285,14 @@
   function loadVersion(v, keepTime) {
     const t = keepTime ? video.currentTime : 0;
     version = v;
+    // Shape the player straight away from what the dashboard stored (before the video has loaded).
+    if (v.width && v.height) $('#player').style.setProperty('--ar', String(v.width / v.height));
     video.src = v.video_url;
     video.load();
     video.addEventListener('loadedmetadata', function once() {
       video.removeEventListener('loadedmetadata', once);
       if (t) video.currentTime = Math.min(t, video.duration - 0.05);
+      if (video.videoWidth && video.videoHeight) $('#player').style.setProperty('--ar', String(video.videoWidth / video.videoHeight));
       $('#tcDur').textContent = `/ ${framesToTc(lastFrame())}`;
       renderMarks();
       setFrame(timeToFrame(video.currentTime));
