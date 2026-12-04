@@ -21,7 +21,8 @@
   async function rpc(fn, args) {
     const res = await fetch(`${cfg.supabaseUrl.replace(/\/+$/, '')}/rest/v1/rpc/${fn}`, {
       method: 'POST',
-      headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}`, 'Content-Type': 'application/json' },
+      // New-style keys (sb_publishable_…) go in "apikey" only; older anon keys also as a Bearer token.
+      headers: { apikey: cfg.anonKey, ...(String(cfg.anonKey).startsWith('sb_') ? {} : { Authorization: `Bearer ${cfg.anonKey}` }), 'Content-Type': 'application/json' },
       body: JSON.stringify(args),
     });
     const body = await res.json().catch(() => null);
