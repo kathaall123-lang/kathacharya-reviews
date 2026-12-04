@@ -186,4 +186,19 @@ input:focus, textarea:focus, select:focus { outline: none; border-bottom-color: 
   .composer-foot .btn { width: 100%; }
   .hint { display: none; }
 }
+/* Touch screens (phones, tablets): bigger targets for fingers. */
+@media (pointer: coarse) {
+  .ctl { width: 44px; height: 44px; }
+  .ctl svg { width: 24px; height: 24px; }
+  .mark { width: 26px; margin-left: -13px; height: 18px; }
+  .scrub { height: 40px; }
+  .scrub-track { top: 23px; }
+  .scrub-head { top: 15px; height: 22px; width: 6px; margin-left: -3px; }
+  .c-tc { padding: 6px 9px; }
+  .c-done { min-height: 36px; }
+  .c-done input { width: 22px; height: 22px; }
+  .c-reply { padding: 8px 0; }
+  .seg-btn { min-height: 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -342,8 +342,14 @@
     }
   });
   $('#commentBody').addEventListener('focus', () => video.pause());
+  // On touch screens Enter is a new line (the Post button posts); with a keyboard, Enter posts.
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  if (touch) {
+    $('#commentBody').placeholder = 'What should change at this moment?';
+    $('.hint').textContent = 'The video pauses while you type, so the comment lands on this exact frame.';
+  }
   $('#commentBody').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !touch) {
       e.preventDefault();
       $('#composer').requestSubmit();
     }
