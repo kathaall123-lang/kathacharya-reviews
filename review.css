@@ -72,15 +72,18 @@ input:focus, textarea:focus, select:focus { outline: none; border-bottom-color: 
 .big-play svg { width: 30px; height: 30px; margin-left: 4px; }
 .player.is-playing .big-play { opacity: 0; pointer-events: none; }
 
-.scrub { position: relative; height: 26px; margin-top: 6px; }
-.scrub-track { position: absolute; left: 0; right: 0; top: 11px; height: 4px; background: var(--line); }
-.scrub-fill { height: 100%; width: 0; background: var(--accent); }
-.scrub input { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.scrub-marks { position: absolute; left: 0; right: 0; top: 0; height: 26px; pointer-events: none; z-index: 2; }
-.mark { position: absolute; top: 5px; width: 10px; height: 16px; margin-left: -5px; pointer-events: auto; display: grid; place-items: center; }
-.mark::before { content: ""; width: 4px; height: 14px; background: var(--text); border-radius: 2px; }
-.mark.is-done::before { background: var(--faint); }
-.mark:hover::before { background: var(--accent); }
+/* Scrub bar: comment markers sit above the track (small yellow ticks), the playhead is the white handle. */
+.scrub { position: relative; height: 34px; margin-top: 6px; }
+.scrub-track { position: absolute; left: 0; right: 0; top: 19px; height: 4px; background: var(--line); }
+.scrub-fill { height: 100%; width: 0; background: rgba(255, 255, 255, .55); }
+.scrub input { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 3; }
+.scrub-marks { position: absolute; left: 0; right: 0; top: 0; height: 16px; pointer-events: none; z-index: 4; }
+.mark { position: absolute; top: 0; width: 14px; height: 16px; margin-left: -7px; pointer-events: auto; display: grid; place-items: center; }
+.mark::before { content: ""; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--accent); }
+.mark.is-done::before { border-top-color: var(--faint); }
+.mark:hover::before { border-top-color: var(--text); }
+.scrub-head { position: absolute; top: 12px; width: 4px; height: 18px; margin-left: -2px; left: 0; background: var(--text); border-radius: 2px; box-shadow: 0 0 0 2px var(--bg); pointer-events: none; z-index: 2; }
+.scrub:hover .scrub-head { width: 6px; margin-left: -3px; }
 
 .controls { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
 .ctl { width: 40px; height: 40px; display: grid; place-items: center; color: var(--text); }

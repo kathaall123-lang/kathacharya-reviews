@@ -93,6 +93,7 @@
     const d = video.duration || Number(version?.duration) || 0;
     const pos = d ? Math.min(1, video.currentTime / d) : 0;
     $('#scrubFill').style.width = `${pos * 100}%`;
+    $('#scrubHead').style.left = `${pos * 100}%`;
     if (!scrubbing) $('#scrubInput').value = String(Math.round(pos * 1000));
   }
 
